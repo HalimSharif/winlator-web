@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winlator Web</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ color:white;background:#101827;
+}
+header{
+ padding:15px;background:#17243a;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+h2{margin:0;color:#65b9ff}
+main{padding:18px;max-width:900px;margin:auto}
+.desktop{
+ min-height:300px;border-radius:15px;
+ padding:20px;
+ background:linear-gradient(140deg,#164c83,#172d66,#111b38);
+ display:flex;flex-direction:column;
+ justify-content:space-between;
+}
+.icons{display:flex;gap:22px;flex-wrap:wrap}
+.app{
+ border:0;background:#ffffff18;color:white;
+ padding:15px;border-radius:10px;
+ cursor:pointer;min-width:95px;
+}
+.app span{display:block;font-size:25px;margin-bottom:8px}
+.taskbar{
+ background:#101827;border-radius:12px;
+ padding:12px;text-align:center;
+}
+.panel{
+ background:#1b293e;border-radius:12px;
+ padding:17px;margin-top:16px;
+}
+button,input{font:inherit}
+.action{
+ background:#2687dc;color:white;
+ border:0;padding:12px 16px;
+ border-radius:8px;margin:5px;
+ cursor:pointer;
+}
+.secondary{background:#394a62}
+#status{color:#80d8a2}
+#console{
+ background:#080d16;color:#a8e6ae;
+ padding:13px;border-radius:8px;
+ min-height:75px;white-space:pre-wrap;
+ font-family:monospace;font-size:13px;
+}
+input{max-width:100%}
+small{color:#b6c3d4}
+</style>
+</head>
+<body>
+<header>
+ <h2>WINLATOR WEB</h2>
+ <small>v0.1 | WebAssembly edition</small>
+</header>
+
+<main>
+ <h3>Windows workspace</h3>
+ <div class="desktop">
+  <div class="icons">
+   <button class="app" onclick="log('File manager selected')">
+    <span>📁</span>Files
+   </button>
+   <button class="app" onclick="log('Computer settings selected')">
+    <span>⚙️</span>Settings
+   </button>
+   <button class="app" onclick="log('Emulator console selected')">
+    <span>💻</span>Console
+   </button>
+  </div>
+  <div class="taskbar">
+   🪟 Winlator Web &nbsp; | &nbsp;
+   <span id="status">Stopped</span>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>Emulator controls</h3>
+  <button class="action" onclick="start()">▶ Start</button>
+  <button class="action secondary" onclick="stop()">■ Stop</button>
+  <p><small>Engine: WebAssembly x86 (not connected yet)</small></p>
+ </div>
+
+ <div class="panel">
+  <h3>File manager</h3>
+  <input type="file" id="files" multiple>
+  <p id="filelist"><small>No files selected.</small></p>
+ </div>
+
+ <div class="panel">
+  <h3>System console</h3>
+  <div id="console">Winlator Web v0.1
+Browser interface initialized.
+Emulator engine: Not connected.</div>
+  <button class="action secondary" onclick="clearLog()">Clear console</button>
+ </div>
+</main>
+
+<script>
+let running=false;
+
+function log(message){
+ document.getElementById("console").textContent +=
+ "\n> "+message;
+}
+
+function start(){
+ if(running)return;
+ running=true;
+ document.getElementById("status").textContent="Interface active";
+ log("Prototype started.");
+ log("Waiting for WebAssembly x86 engine.");
+}
+
+function stop(){
+ running=false;
+ document.getElementById("status").textContent="Stopped";
+ log("Prototype stopped.");
+}
+
+function clearLog(){
+ document.getElementById("console").textContent="";
+}
+
+document.getElementById("files").addEventListener("change",e=>{
+ const files=[...e.target.files];
+ document.getElementById("filelist").textContent=
+ files.length ? files.map(f=>f.name+" ("+
+ Math.round(f.size/1024)+" KB)").join("\n")
+ : "No files selected.";
+ log(files.length+" file(s) selected.");
+});
+</script>
+</body>
+</html>
